@@ -19,7 +19,7 @@ function useCountry(code) {
         return res.json();
       })
       .then((data) => {
-        setCountry(data[0]); // IMPORTANT
+        setCountry(data[0]);
       })
       .catch((err) => {
         setError(err.message);

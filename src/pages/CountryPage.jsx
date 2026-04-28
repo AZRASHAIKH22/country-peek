@@ -8,70 +8,38 @@ function CountryPage() {
 
   const { country, loading, error } = useCountry(code);
 
-  if (loading) return <p className="page-status">Loading...</p>;
-  if (error) return <p className="page-status page-status--error">{error}</p>;
+  if (loading) return <h2>Loading...</h2>;
+  if (error) return <h2>{error}</h2>;
   if (!country) return null;
-
-  const {
-    name,
-    flags,
-    population,
-    region,
-    subregion,
-    capital,
-    languages,
-    currencies,
-    borders,
-  } = country;
-
-  const languageList = languages ? Object.values(languages) : [];
-  const currencyList = currencies
-    ? Object.values(currencies).map((c) => c.name)
-    : [];
 
   return (
     <div className="country-page">
-      <button className="back-btn" onClick={() => navigate(-1)}>
-        ← Back
+      <button
+        className="back-btn"
+        onClick={() => navigate(-1)}
+      >
+        Back
       </button>
 
       <div className="country-page__layout">
         <img
-          src={flags?.svg}
-          alt={name?.common}
+          src={country.flags.svg}
+          alt={country.name.common}
           className="country-page__flag"
         />
 
-        <div className="country-page__info">
-          <h2 className="country-page__name">{name?.common}</h2>
-          <p className="country-page__official">{name?.official}</p>
+        <div>
+          <h1>{country.name.common}</h1>
+          <p>{country.name.official}</p>
 
-          <div className="country-page__details">
-            <div>
-              <p><strong>Population:</strong> {population?.toLocaleString()}</p>
-              <p><strong>Region:</strong> {region}</p>
-              <p><strong>Subregion:</strong> {subregion}</p>
-              <p><strong>Capital:</strong> {capital?.[0]}</p>
-            </div>
+          <p>
+            Population:{" "}
+            {country.population.toLocaleString()}
+          </p>
 
-            <div>
-              <p><strong>Languages:</strong> {languageList.join(", ")}</p>
-              <p><strong>Currencies:</strong> {currencyList.join(", ")}</p>
-            </div>
-          </div>
+          <p>Region: {country.region}</p>
 
-          {borders && borders.length > 0 && (
-            <div>
-              <strong>Borders:</strong>
-              <div>
-                {borders.map((b) => (
-                  <span key={b} className="border-badge">
-                    {b}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
+          <p>Capital: {country.capital?.[0]}</p>
         </div>
       </div>
     </div>
